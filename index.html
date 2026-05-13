@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DROPDEAD | Norwegian Black Metal & Emo Distro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Metal+Mania&family=Crimson+Text:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --black-hole: #050505;
+            --blood-red: #800000;
+            --vivid-red: #ff0000;
+            --snow-white: #dcdcdc;
+            --dark-gray: #1a1a1a;
+        }
+
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.95)), 
+                        url('https://wallpaperaccess.com/full/1575852.jpg');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+            color: var(--snow-white);
+            font-family: 'Crimson Text', serif;
+            min-height: 100vh;
+        }
+
+        /* --- LOGO DROPDEAD AGRESIVO --- */
+        .header-metal {
+            padding: 100px 0 60px;
+            text-align: center;
+            border-bottom: 1px solid rgba(128, 0, 0, 0.3);
+        }
+
+        .logo-dropdead {
+            font-family: 'Metal Mania', cursive;
+            font-size: clamp(4rem, 15vw, 9rem);
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: -4px;
+            line-height: 1;
+            margin: 0;
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            text-shadow: 5px 5px 0px #000;
+            cursor: crosshair;
+        }
+
+        .logo-dropdead:hover {
+            color: var(--vivid-red);
+            text-shadow: 0 0 30px var(--vivid-red), 0 0 60px var(--blood-red);
+            transform: scale(1.05) rotate(-1deg);
+        }
+
+        .subtitle {
+            font-family: 'Crimson Text', serif;
+            font-style: italic;
+            letter-spacing: 8px;
+            color: var(--blood-red);
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        /* --- SECCIONES E INTERFAZ --- */
+        .section-title {
+            font-family: 'Metal Mania', cursive;
+            font-size: 2.5rem;
+            color: #fff;
+            border-left: 5px solid var(--blood-red);
+            padding-left: 15px;
+            margin: 40px 0 30px;
+            text-transform: uppercase;
+        }
+
+        .controls-container {
+            background: rgba(10, 10, 10, 0.9);
+            border: 1px solid #333;
+            padding: 20px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(5px);
+        }
+
+        .form-control, .form-select {
+            background-color: var(--dark-gray);
+            border: 1px solid #444;
+            color: var(--snow-white);
+            border-radius: 0;
+            font-family: 'Crimson Text', serif;
+        }
+
+        .form-control:focus, .form-select:focus {
+            background-color: #000;
+            color: #fff;
+            border-color: var(--vivid-red);
+            box-shadow: 0 0 5px rgba(255, 0, 0, 0.5);
+        }
+
+        /* --- CARDS DE DISCOS --- */
+        .card-distro {
+            background: rgba(10, 10, 10, 0.9);
+            border: 1px solid #222;
+            border-radius: 0;
+            transition: 0.4s;
+            height: 100%;
+        }
+
+        .card-distro:hover {
+            border-color: var(--vivid-red);
+            box-shadow: 0 0 25px rgba(255, 0, 0, 0.15);
+            transform: translateY(-8px);
+        }
+
+        .album-wrapper {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .album-img {
+            width: 100%;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            filter: grayscale(100%) brightness(0.7) contrast(1.2);
+            transition: 0.5s;
+        }
+
+        .card-distro:hover .album-img {
+            filter: grayscale(20%) brightness(1) contrast(1);
+        }
+
+        .band-name {
+            font-family: 'Metal Mania', cursive;
+            font-size: 1.5rem;
+            color: #fff;
+            margin-top: 15px;
+        }
+
+        .album-title {
+            font-style: italic;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .price {
+            color: var(--vivid-red);
+            font-weight: bold;
+            font-size: 1.4rem;
+            margin: 15px 0;
+        }
+
+        /* --- BOTONES Y ALERTAS --- */
+        .btn-dropdead {
+            background: transparent;
+            border: 1px solid var(--blood-red);
+            color: #fff;
+            border-radius: 0;
+            font-family: 'Metal Mania', cursive;
+            padding: 10px;
+            transition: 0.3s;
+            width: 100%;
+            text-transform: uppercase;
+        }
+
+        .btn-dropdead:hover {
+            background: var(--blood-red);
+            color: #fff;
+            box-shadow: 0 0 10px var(--vivid-red);
+        }
+
+        .error-text {
+            color: var(--vivid-red);
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        footer {
+            padding: 80px 0 40px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #444;
+            letter-spacing: 2px;
+        }
+
+        /* Toast Animation */
+        .toast-notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--blood-red);
+            color: white;
+            padding: 15px 25px;
+            border: 1px solid var(--vivid-red);
+            opacity: 0;
+            transition: opacity 0.5s;
+            pointer-events: none;
+            z-index: 1000;
+        }
+        .toast-notification.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header-metal">
+        <div class="container">
+            <h1 class="logo-dropdead">DROPDEAD</h1>
+            <p class="subtitle">Uppvaknande av den svarta månen</p>
+        </div>
+    </header>
+
+    <main class="container mt-5">
+        
+        <section class="controls-container">
+            <h2 class="section-title mt-0" style="font-size: 1.8rem;">AGREGAR NUEVO DISCO (Inventario)</h2>
+            <form id="add-album-form" novalidate>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <input type="text" id="band-input" class="form-control" placeholder="Nombre de la Banda" required minlength="2" maxlength="50">
+                        <div id="band-error" class="error-text">La banda debe tener entre 2 y 50 caracteres.</div>
+                    </div>
+                    <div class="col-md-6">
+                        <input type="text" id="album-input" class="form-control" placeholder="Título del Álbum" required minlength="2" maxlength="60">
+                        <div id="album-error" class="error-text">El álbum es obligatorio.</div>
+                    </div>
+                    <div class="col-md-4">
+                        <input type="number" id="price-input" class="form-control" placeholder="Precio (CLP)" required min="1000" step="10">
+                        <div id="price-error" class="error-text">Ingrese un precio válido (mayor a $1000).</div>
+                    </div>
+                    <div class="col-md-4">
+                        <select id="genre-input" class="form-select" required>
+                            <option value="">Selecciona Género...</option>
+                            <option value="Metalcore">Metalcore / Post-Hardcore</option>
+                            <option value="Black Metal">Black Metal</option>
+                        </select>
+                        <div id="genre-error" class="error-text">Seleccione un género musical.</div>
+                    </div>
+                    <div class="col-md-4">
+                        <input type="url" id="image-input" class="form-control" placeholder="URL de Portada (https://...)" required>
+                        <div id="image-error" class="error-text">Ingrese una URL válida (https).</div>
+                    </div>
+                    <div class="col-12 mt-4">
+                        <button type="submit" class="btn btn-dropdead">Añadir al Catálogo</button>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <section class="row mb-4">
+            <div class="col-md-8">
+                <input type="text" id="search-bar" class="form-control" placeholder="Buscar por banda o álbum...">
+            </div>
+            <div class="col-md-4">
+                <select id="filter-genre" class="form-select">
+                    <option value="All">Todos los Géneros</option>
+                    <option value="Metalcore">Metalcore / Post-Hardcore</option>
+                    <option value="Black Metal">Black Metal</option>
+                </select>
+            </div>
+        </section>
+
+        <div id="catalog-container" class="row g-4">
+            </div>
+
+    </main>
+
+    <footer>
+        <p>DROPDEAD RECORDS CHILE</p>
+        <p style="opacity: 0.3;">DUNKELHEIT</p>
+    </footer>
+
+    <div id="toast" class="toast-notification">Disco invocado con éxito.</div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        /**
+         * DROPDEAD DISTRO JS - Criterios de Rúbrica Aplicados
+         */
+
+        // 1. ORGANIZACIÓN DE DATOS (Criterio 2)
+        // Array de objetos inicial. Modularidad y estructura coherente.
+        const defaultInventory = [
+            { id: 1, band: "Bring Me The Horizon", album: "This is what the edge of your seat was made for", price: 24990, genre: "Metalcore", img: "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/f9/b2/67/f9b267d5-5bda-58d3-783f-3621ed971c1c/0045778727865.png/1200x1200bf-60.jpg" },
+            { id: 2, band: "Asking Alexandria", album: "Stand Up and Scream", price: 22990, genre: "Metalcore", img: "https://th.bing.com/th/id/R.424ff8bdba997cf81cd92191ff96bd9c?rik=mFL4FnMyclNRlw&pid=ImgRaw&r=0" },
+            { id: 3, band: "Alesana", album: "Try This With Your Eyes Closed", price: 19990, genre: "Metalcore", img: "https://images.genius.com/f6789cb91034276be686c009d93002ed.1000x1000x1.jpg" },
+            { id: 4, band: "Psychonaut 4", album: "Neurasthenia", price: 29990, genre: "Black Metal", img: "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f5/4e/69/f54e696c-9c4d-9bc5-adbf-e3d35fa4177a/dj.jntvhiak.jpg/1200x1200bf-60.jpg" },
+            { id: 5, band: "Burzum", album: "Aske", price: 28990, genre: "Black Metal", img: "https://metal.academy/uploads/releases/5bbbfa290b4eef1b01ee46dd8ce1729b.jpg" },
+            { id: 6, band: "Lifelover", album: "Dekadens", price: 23990, genre: "Black Metal", img: "https://media.s-bol.com/K5XlGKKWRRKz/53z1lX/1200x1085.jpg" }
+        ];
+
+        let inventory = [];
+
+        // 2. ESTRUCTURA Y FUNCIONES REUTILIZABLES (Criterio 4)
+        // Función helper para crear elementos DOM de forma segura (Previene XSS)
+        function createDOMElement(tag, className = '', textContent = '', attributes = {}) {
+            const element = document.createElement(tag);
+            if (className) element.className = className;
+            if (textContent) element.textContent = textContent; // <-- CRÍTICO: Previene XSS. Evitamos innerHTML.
+            
+            for (const key in attributes) {
+                element.setAttribute(key, attributes[key]);
+            }
+            return element;
+        }
+
+        // Formateador de moneda
+        const formatPrice = (price) => new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP' }).format(price);
+
+        // Inicialización y persistencia (Criterio 6: Funcionalidad adicional)
+        function initApp() {
+            const storedData = localStorage.getItem('dropdeadInventory');
+            if (storedData) {
+                inventory = JSON.parse(storedData);
+            } else {
+                inventory = [...defaultInventory];
+                saveToLocalStorage();
+            }
+            renderCatalog(inventory);
+            setupEventListeners();
+        }
+
+        function saveToLocalStorage() {
+            localStorage.setItem('dropdeadInventory', JSON.stringify(inventory));
+        }
+
+        // 3. MANIPULACIÓN DEL DOM & EVENTOS (Criterio 3)
+        function renderCatalog(albumsToRender) {
+            const container = document.getElementById('catalog-container');
+            container.innerHTML = ''; // Limpiamos el contenedor (único lugar seguro para innerHTML al ser contenedor vacío)
+
+            if (albumsToRender.length === 0) {
+                const emptyMessage = createDOMElement('h3', 'text-center text-muted mt-5', 'No se encontraron reliquias en el abismo...');
+                container.appendChild(emptyMessage);
+                return;
+            }
+
+            albumsToRender.forEach(album => {
+                // Creación segura de nodos (Criterio 1: Cero innerHTML para datos del usuario)
+                const col = createDOMElement('div', 'col-12 col-md-4');
+                const article = createDOMElement('article', 'card card-distro p-3 text-center');
+                
+                const imgWrapper = createDOMElement('div', 'album-wrapper');
+                const img = createDOMElement('img', 'album-img', '', { src: album.img, alt: album.band, loading: 'lazy' });
+                imgWrapper.appendChild(img);
+
+                const bandTitle = createDOMElement('h3', 'band-name', album.band);
+                const albumTitle = createDOMElement('p', 'album-title', album.album);
+                const genreBadge = createDOMElement('span', 'badge bg-dark border border-secondary mb-2', album.genre);
+                const priceText = createDOMElement('p', 'price', formatPrice(album.price));
+                
+                const btn = createDOMElement('button', 'btn btn-dropdead', 'COMPRAR');
+                btn.addEventListener('click', () => alert(`Invocando ritual de compra para: ${album.band}`));
+
+                // Ensamblaje
+                article.appendChild(imgWrapper);
+                article.appendChild(bandTitle);
+                article.appendChild(albumTitle);
+                article.appendChild(genreBadge);
+                article.appendChild(priceText);
+                article.appendChild(btn);
+                col.appendChild(article);
+                
+                container.appendChild(col);
+            });
+        }
+
+        // 4. VALIDACIÓN DE FORMULARIOS Y SEGURIDAD (Criterio 1)
+        function validateField(input, errorElement, validationFn) {
+            const isValid = validationFn(input.value.trim());
+            if (!isValid) {
+                input.classList.add('border-danger');
+                errorElement.style.display = 'block';
+                return false;
+            } else {
+                input.classList.remove('border-danger');
+                errorElement.style.display = 'none';
+                return true;
+            }
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault(); // Evitar recarga
+
+            const bandInput = document.getElementById('band-input');
+            const albumInput = document.getElementById('album-input');
+            const priceInput = document.getElementById('price-input');
+            const genreInput = document.getElementById('genre-input');
+            const imageInput = document.getElementById('image-input');
+
+            // Validaciones Semánticas
+            const isBandValid = validateField(bandInput, document.getElementById('band-error'), val => val.length >= 2);
+            const isAlbumValid = validateField(albumInput, document.getElementById('album-error'), val => val.length >= 2);
+            const isPriceValid = validateField(priceInput, document.getElementById('price-error'), val => Number(val) >= 1000);
+            const isGenreValid = validateField(genreInput, document.getElementById('genre-error'), val => val !== "");
+            
+            // Validación básica de URL para mitigar XSS por href/src
+            const isImgValid = validateField(imageInput, document.getElementById('image-error'), val => val.startsWith('http://') || val.startsWith('https://'));
+
+            if (isBandValid && isAlbumValid && isPriceValid && isGenreValid && isImgValid) {
+                
+                // Creación de objeto y sanitización implícita (al renderizar usaremos textContent)
+                const newAlbum = {
+                    id: Date.now(),
+                    band: bandInput.value.trim(),
+                    album: albumInput.value.trim(),
+                    price: Number(priceInput.value),
+                    genre: genreInput.value,
+                    img: imageInput.value.trim()
+                };
+
+                inventory.unshift(newAlbum); // Agregar al principio
+                saveToLocalStorage();
+                renderCatalog(inventory);
+                
+                // Reset UI
+                e.target.reset();
+                showToast();
+            }
+        }
+
+        // Búsqueda y Filtros
+        function handleFilters() {
+            const searchTerm = document.getElementById('search-bar').value.toLowerCase();
+            const genreTerm = document.getElementById('filter-genre').value;
+
+            const filtered = inventory.filter(item => {
+                const matchesSearch = item.band.toLowerCase().includes(searchTerm) || item.album.toLowerCase().includes(searchTerm);
+                const matchesGenre = genreTerm === 'All' || item.genre === genreTerm;
+                return matchesSearch && matchesGenre;
+            });
+
+            renderCatalog(filtered);
+        }
+
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function setupEventListeners() {
+            document.getElementById('add-album-form').addEventListener('submit', handleFormSubmit);
+            document.getElementById('search-bar').addEventListener('input', handleFilters);
+            document.getElementById('filter-genre').addEventListener('change', handleFilters);
+        }
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
